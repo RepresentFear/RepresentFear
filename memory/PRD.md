@@ -5,56 +5,56 @@
 
 User shared two design references: Wand.gg (bold neon poster) and OpenAI Codex (soft dreamy pastel).
 
-## User choices (verbatim)
-- Core: info site + interactive chart builder; CSV upload/paste data; preset/demo charts on info page
-- No accounts. Just create, download/share, save locally in browser
-- Design agent picks distinctive style blending both refs
-- Sections: Hero + Chart Builder + Gallery/Examples + How it works + Pricing/CTA
-- Iteration 2: ALL features, MAXIMUM animation (subtle + playful + hero morphing chart), interactive gallery, custom cursor
-
 ## Tech / Architecture
-- React (CRA) + Tailwind CSS + Recharts + Framer Motion + html-to-image + Sonner
-- localStorage keys: `charty.savedCharts.v1`, `charty.theme`
-- Backend untouched (boilerplate FastAPI). All client-side.
-- Share-link encoding: `?d=` base64(encodeURIComponent(JSON))
-- Theme: `html.dark` class + CSS variable + class-selector overrides for brutalist surfaces
-- Custom cursor: `.cur-dot` + `.cur-ring` with `mix-blend-mode: difference`, `.is-hot` on links/buttons/.magnet
+- React (CRA) + Tailwind + Recharts + Framer Motion + html-to-image + Sonner
+- LocalStorage keys: `charty.savedCharts.v1`, `charty.theme`, `charty.palettes.v1`
+- Backend untouched (boilerplate FastAPI). Fully client-side.
+- Share-link: `?d=base64(encodeURIComponent(JSON))`
+- Embed: standalone `/embed?d=...` route with no app chrome
+- Theme: `html.dark` class + CSS overrides
+- Custom cursor: `.cur-dot` + `.cur-ring` with mix-blend-mode
 
 ## Visual Direction
 - "Wand.gg UI floating on OpenAI Codex background"
-- Pastel blurred-blob background with grain noise overlay (auto-dims in dark mode)
-- Neo-brutalist foreground: 2px solid borders, hard offset shadows, pill CTAs
-- Display font: Outfit Black; body: Manrope; mono: JetBrains Mono
+- Display font Outfit Black, body Manrope, mono JetBrains Mono
+- Pastel blurred-blob background + grain noise; neo-brutalist foreground
 - Accents: chartreuse #ccff00, lilac #b28dff, sky #a8d0ff, peach #ffb8a8
 
 ## Implemented
 
-### Iteration 1 (Feb 2026)
-- Home page with: Navbar, Hero (with floating chart cards), Marquee, ChartBuilder, Gallery (6 preset charts), HowItWorks, Pricing (3 tiers), Footer
-- Interactive Chart Builder: editable title, CSV textarea + sample button, 6 chart types (bar/line/area/pie/donut/scatter), X/Y chips, 4 palettes, grid/legend toggles, save (localStorage), PNG download, share-link copy
-- `/saved` page with gallery + delete; empty state
-- Share-link prefill via `?d=` query param
+### Iter 1 (Feb 2026) — MVP
+Home (Navbar, Hero, Marquee, Builder, Gallery, How-it-Works, Pricing, Footer) + `/saved` page. Builder: title, CSV textarea, 6 chart types, X/Y chips, 4 palettes, grid/legend, save/PNG/share.
 
-### Iteration 2 (Feb 2026) — More features + Maximum animation
-- **Custom cursor** with hot/text/normal states (mix-blend-mode: difference)
-- **Light/Dark theme toggle** in navbar; persists in localStorage; charts inherit color via `currentColor`
-- **Morphing hero chart** — auto-cycles through 6 chart types with clickable dots
-- **Surprise Me** button — randomized dataset + style
-- **Drag-and-drop CSV** upload + Browse button
-- **Editable data table** view (toggle CSV ↔ table; per-cell editing, add/remove rows)
-- **More chart types**: H-Bar (horizontal bar) + Radar; **Stacked** toggle for bar/hbar/area
-- **Per-series color picker** (override palette) + reset button
-- **SVG export** (toSvg) in addition to PNG
-- **Stats panel** below preview: Total / Avg / Min / Max / Median
-- **Interactive Gallery** — clicking any card loads chart into builder + scroll
-- **Scroll-reveal animations** on Gallery / HowItWorks / Pricing cards (Framer Motion `whileInView`)
-- **Magnetic hover** class + brutalist press; pulse-ring on hero badge; wiggle on "without"; spin-slow on Surprise icon; count-up on stat cards
+### Iter 2 (Feb 2026) — All features + max animation
+- Light/dark theme toggle (persists)
+- Custom cursor with hot/text states (mix-blend-mode difference)
+- Morphing hero chart cycling 6 types
+- Surprise Me, drag-drop CSV upload, editable data table
+- H-Bar + Radar; Stacked toggle for bar/hbar/area
+- Per-series color picker
+- SVG export
+- Stats panel (Total/Avg/Min/Max/Median)
+- Interactive Gallery (click → loads into builder)
+- Scroll-reveal staggers, magnetic hovers, pulse-ring, wiggle, spin-slow, count-up animations
+
+### Iter 3 (Feb 2026) — Embed + Refactor + UX polish
+- **Embed dialog**: size presets (Small/Med/Large/Custom), live iframe preview, copy iframe code, copy direct URL
+- **Standalone `/embed` route**: chrome-free chart view with title + "Made with Charty" backlink; uses CSS grid for definite chart height
+- **AppChrome wrapper**: hides blob-bg/grain/cursor/toaster when on `/embed`
+- **ChartBuilder refactored** (763 → ~210 lines) into:
+  - `builder/DataPanel.jsx` — title, CSV/table tabs, dropzone, file upload, sample
+  - `builder/StylePanel.jsx` — chart type, X/Y, palettes (incl. user-defined), custom colors, toggles
+  - `builder/ExportPanel.jsx` — Share/Save/SVG/PNG/Embed buttons
+  - `builder/StatsPanel.jsx` — animated stat cards
+  - `builder/EmbedDialog.jsx` — embed modal
+- **User-defined palette presets**: "Save as palette" captures current resolved colors → 6-color palette saved to `charty.palettes.v1`. Appears alongside built-ins with × delete
+- **True median for even-length datasets**: avg of middle two
+- `paletteColors` array now flows into save/share/embed payloads so user palettes work everywhere (`ChartRenderer` uses `config.paletteColors` override)
+- Embed iframe live-renders inside the dialog (recharts needs grid-row 1fr + minHeight 0)
 
 ## Backlog
-- **P1**: Embed code / iframe sharing; "Send to Slack/Email" virality feature
-- **P2**: Cloud sync (requires auth)
-- **P2**: Refactor ChartBuilder.jsx (763 lines) into sub-components: DataPanel, StylePanel, ExportPanel, StatsPanel
-- **P2**: True median for even-length arrays
-- **P2**: More palettes (user-defined); save palette presets
-- **P2**: Chart annotations / overlays
+- **P1**: "Share to X/Twitter" one-tap (downloads PNG + opens tweet composer with title)
+- **P2**: User can edit a saved palette's colors after creation
+- **P2**: Annotations/text overlays on charts
 - **P3**: Mobile gestures (pinch-zoom on chart)
+- **P3**: Notion-style oEmbed metadata for richer link unfurling
