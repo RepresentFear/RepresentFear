@@ -2,6 +2,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { toast } from "sonner";
 import { ChartRenderer } from "@/components/ChartRenderer";
+import { BUILT_IN_PALETTES } from "@/lib/palettes";
 
 const GALLERY = [
     {
@@ -147,6 +148,7 @@ export const Gallery = ({ onLoad }) => {
             csv: rowsToCsv(g.rows),
             type: g.type,
             palette: g.palette,
+            paletteColors: BUILT_IN_PALETTES[g.palette] || BUILT_IN_PALETTES.neon,
             xKey: g.xKey,
             yKeys: g.yKeys,
             grid: g.grid,

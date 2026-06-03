@@ -22,20 +22,24 @@ import {
     Tooltip,
     Legend,
 } from "recharts";
+import { BUILT_IN_PALETTES } from "@/lib/palettes";
 
-export const PALETTES = {
-    neon: ["#ccff00", "#0a0a0a", "#7000ff", "#ff3366", "#00e5ff", "#ff9900"],
-    pastel: ["#b28dff", "#a8d0ff", "#ffb8a8", "#ccff00", "#ffd8a8", "#bdf2c7"],
-    mono: ["#0a0a0a", "#3a3a3a", "#6a6a6a", "#9a9a9a", "#c4c4c4", "#e4e4e4"],
-    sunset: ["#ff3366", "#ff9900", "#ffd400", "#7000ff", "#00e5ff", "#ccff00"],
+// re-export for backward compatibility
+export const PALETTES = BUILT_IN_PALETTES;
+
+const resolveColors = (config) => {
+    if (config.paletteColors && Array.isArray(config.paletteColors)) {
+        return config.paletteColors;
+    }
+    return BUILT_IN_PALETTES[config.palette] || BUILT_IN_PALETTES.neon;
 };
 
 const getColor = (config, key, idx) => {
     if (config.customColors && config.customColors[key]) {
         return config.customColors[key];
     }
-    const palette = PALETTES[config.palette] || PALETTES.neon;
-    return palette[idx % palette.length];
+    const colors = resolveColors(config);
+    return colors[idx % colors.length];
 };
 
 export const ChartRenderer = ({ config, rows, headers, animate = true }) => {
@@ -122,19 +126,8 @@ export const ChartRenderer = ({ config, rows, headers, animate = true }) => {
         return (
             <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={rows}>
-                    <XAxis
-                        dataKey={xKey}
-                        stroke="currentColor"
-                        tick={axisTickStyle}
-                        axisLine={axisLine}
-                        tickLine={{ stroke: "currentColor" }}
-                    />
-                    <YAxis
-                        stroke="currentColor"
-                        tick={axisTickStyle}
-                        axisLine={axisLine}
-                        tickLine={{ stroke: "currentColor" }}
-                    />
+                    <XAxis dataKey={xKey} stroke="currentColor" tick={axisTickStyle} axisLine={axisLine} tickLine={{ stroke: "currentColor" }} />
+                    <YAxis stroke="currentColor" tick={axisTickStyle} axisLine={axisLine} tickLine={{ stroke: "currentColor" }} />
                     {cartesianCommon}
                     {yKeys.map((k, i) => (
                         <Bar
@@ -157,22 +150,8 @@ export const ChartRenderer = ({ config, rows, headers, animate = true }) => {
         return (
             <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={rows} layout="vertical">
-                    <XAxis
-                        type="number"
-                        stroke="currentColor"
-                        tick={axisTickStyle}
-                        axisLine={axisLine}
-                        tickLine={{ stroke: "currentColor" }}
-                    />
-                    <YAxis
-                        type="category"
-                        dataKey={xKey}
-                        stroke="currentColor"
-                        tick={axisTickStyle}
-                        axisLine={axisLine}
-                        tickLine={{ stroke: "currentColor" }}
-                        width={70}
-                    />
+                    <XAxis type="number" stroke="currentColor" tick={axisTickStyle} axisLine={axisLine} tickLine={{ stroke: "currentColor" }} />
+                    <YAxis type="category" dataKey={xKey} stroke="currentColor" tick={axisTickStyle} axisLine={axisLine} tickLine={{ stroke: "currentColor" }} width={70} />
                     {cartesianCommon}
                     {yKeys.map((k, i) => (
                         <Bar
@@ -195,19 +174,8 @@ export const ChartRenderer = ({ config, rows, headers, animate = true }) => {
         return (
             <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={rows}>
-                    <XAxis
-                        dataKey={xKey}
-                        stroke="currentColor"
-                        tick={axisTickStyle}
-                        axisLine={axisLine}
-                        tickLine={{ stroke: "currentColor" }}
-                    />
-                    <YAxis
-                        stroke="currentColor"
-                        tick={axisTickStyle}
-                        axisLine={axisLine}
-                        tickLine={{ stroke: "currentColor" }}
-                    />
+                    <XAxis dataKey={xKey} stroke="currentColor" tick={axisTickStyle} axisLine={axisLine} tickLine={{ stroke: "currentColor" }} />
+                    <YAxis stroke="currentColor" tick={axisTickStyle} axisLine={axisLine} tickLine={{ stroke: "currentColor" }} />
                     {cartesianCommon}
                     {yKeys.map((k, i) => (
                         <Line
@@ -216,17 +184,8 @@ export const ChartRenderer = ({ config, rows, headers, animate = true }) => {
                             dataKey={k}
                             stroke={getColor(config, k, i)}
                             strokeWidth={3}
-                            dot={{
-                                r: 4,
-                                stroke: "currentColor",
-                                strokeWidth: 2,
-                                fill: getColor(config, k, i),
-                            }}
-                            activeDot={{
-                                r: 7,
-                                stroke: "currentColor",
-                                strokeWidth: 2,
-                            }}
+                            dot={{ r: 4, stroke: "currentColor", strokeWidth: 2, fill: getColor(config, k, i) }}
+                            activeDot={{ r: 7, stroke: "currentColor", strokeWidth: 2 }}
                             animationDuration={animDur}
                         />
                     ))}
@@ -241,40 +200,14 @@ export const ChartRenderer = ({ config, rows, headers, animate = true }) => {
                 <AreaChart data={rows}>
                     <defs>
                         {yKeys.map((k, i) => (
-                            <linearGradient
-                                key={k}
-                                id={`grad-${i}-${k}`}
-                                x1="0"
-                                y1="0"
-                                x2="0"
-                                y2="1"
-                            >
-                                <stop
-                                    offset="0%"
-                                    stopColor={getColor(config, k, i)}
-                                    stopOpacity={0.9}
-                                />
-                                <stop
-                                    offset="100%"
-                                    stopColor={getColor(config, k, i)}
-                                    stopOpacity={0.15}
-                                />
+                            <linearGradient key={k} id={`grad-${i}-${k}`} x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stopColor={getColor(config, k, i)} stopOpacity={0.9} />
+                                <stop offset="100%" stopColor={getColor(config, k, i)} stopOpacity={0.15} />
                             </linearGradient>
                         ))}
                     </defs>
-                    <XAxis
-                        dataKey={xKey}
-                        stroke="currentColor"
-                        tick={axisTickStyle}
-                        axisLine={axisLine}
-                        tickLine={{ stroke: "currentColor" }}
-                    />
-                    <YAxis
-                        stroke="currentColor"
-                        tick={axisTickStyle}
-                        axisLine={axisLine}
-                        tickLine={{ stroke: "currentColor" }}
-                    />
+                    <XAxis dataKey={xKey} stroke="currentColor" tick={axisTickStyle} axisLine={axisLine} tickLine={{ stroke: "currentColor" }} />
+                    <YAxis stroke="currentColor" tick={axisTickStyle} axisLine={axisLine} tickLine={{ stroke: "currentColor" }} />
                     {cartesianCommon}
                     {yKeys.map((k, i) => (
                         <Area
@@ -295,18 +228,13 @@ export const ChartRenderer = ({ config, rows, headers, animate = true }) => {
 
     if (type === "pie" || type === "donut") {
         const k = yKeys[0];
+        const colors = resolveColors(config);
         return (
             <ResponsiveContainer width="100%" height="100%">
                 <PieChart>
                     <Tooltip contentStyle={tooltipStyle} />
                     {legend && (
-                        <Legend
-                            wrapperStyle={{
-                                fontFamily: "Manrope",
-                                fontSize: 12,
-                                fontWeight: 700,
-                            }}
-                        />
+                        <Legend wrapperStyle={{ fontFamily: "Manrope", fontSize: 12, fontWeight: 700 }} />
                     )}
                     <Pie
                         data={rows}
@@ -317,22 +245,11 @@ export const ChartRenderer = ({ config, rows, headers, animate = true }) => {
                         stroke="currentColor"
                         strokeWidth={2}
                         animationDuration={animDur}
-                        label={{
-                            fontFamily: "JetBrains Mono",
-                            fontSize: 11,
-                            fill: "currentColor",
-                        }}
+                        label={{ fontFamily: "JetBrains Mono", fontSize: 11, fill: "currentColor" }}
                     >
-                        {rows.map((_, i) => {
-                            const palette =
-                                PALETTES[config.palette] || PALETTES.neon;
-                            return (
-                                <Cell
-                                    key={i}
-                                    fill={palette[i % palette.length]}
-                                />
-                            );
-                        })}
+                        {rows.map((_, i) => (
+                            <Cell key={i} fill={colors[i % colors.length]} />
+                        ))}
                     </Pie>
                 </PieChart>
             </ResponsiveContainer>
@@ -343,19 +260,8 @@ export const ChartRenderer = ({ config, rows, headers, animate = true }) => {
         return (
             <ResponsiveContainer width="100%" height="100%">
                 <ScatterChart>
-                    <XAxis
-                        dataKey={xKey}
-                        stroke="currentColor"
-                        tick={axisTickStyle}
-                        axisLine={axisLine}
-                        tickLine={{ stroke: "currentColor" }}
-                    />
-                    <YAxis
-                        stroke="currentColor"
-                        tick={axisTickStyle}
-                        axisLine={axisLine}
-                        tickLine={{ stroke: "currentColor" }}
-                    />
+                    <XAxis dataKey={xKey} stroke="currentColor" tick={axisTickStyle} axisLine={axisLine} tickLine={{ stroke: "currentColor" }} />
+                    <YAxis stroke="currentColor" tick={axisTickStyle} axisLine={axisLine} tickLine={{ stroke: "currentColor" }} />
                     {cartesianCommon}
                     {yKeys.map((k, i) => (
                         <Scatter
@@ -378,11 +284,7 @@ export const ChartRenderer = ({ config, rows, headers, animate = true }) => {
             <ResponsiveContainer width="100%" height="100%">
                 <RadarChart data={rows} outerRadius="75%">
                     <PolarGrid stroke="currentColor" opacity={0.25} />
-                    <PolarAngleAxis
-                        dataKey={xKey}
-                        tick={axisTickStyle}
-                        stroke="currentColor"
-                    />
+                    <PolarAngleAxis dataKey={xKey} tick={axisTickStyle} stroke="currentColor" />
                     <PolarRadiusAxis tick={axisTickStyle} stroke="currentColor" />
                     {yKeys.map((k, i) => (
                         <Radar
@@ -398,13 +300,7 @@ export const ChartRenderer = ({ config, rows, headers, animate = true }) => {
                     ))}
                     <Tooltip contentStyle={tooltipStyle} />
                     {legend && (
-                        <Legend
-                            wrapperStyle={{
-                                fontFamily: "Manrope",
-                                fontSize: 12,
-                                fontWeight: 700,
-                            }}
-                        />
+                        <Legend wrapperStyle={{ fontFamily: "Manrope", fontSize: 12, fontWeight: 700 }} />
                     )}
                 </RadarChart>
             </ResponsiveContainer>
