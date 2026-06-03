@@ -1,0 +1,47 @@
+{
+  "summary": "Frontend-only Playwright testing of Charty (chart builder). 18/19 functional checks PASS. Found 1 real bug: ?d= query prefill does not populate ChartBuilder because Home sets `initial` via useEffect AFTER ChartBuilder has already initialised useState with null. Also found 2 non-blocking console warnings during PNG export (CORS on Google Fonts cssRules), but PNG still downloads successfully.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Home.jsx + ChartBuilder.jsx", "issue": "?d=<base64> share-link prefill does not work. Home.jsx loads `d` param inside useEffect and calls setInitial(...) AFTER first render. ChartBuilder uses useState(initial?.title || 'Monthly sales') which only runs once with initial=null, so subsequent prop change is ignored. Preview title remained 'Monthly sales' instead of decoded 'From Link'.", "selector": "[data-testid=preview-title]", "priority": "HIGH"}
+    ],
+    "integration_issues": [
+      {"flow": "PNG download", "issue": "html-to-image throws CORS SecurityError trying to inline Google Fonts cssRules. Download still succeeds (anchor click + dataURL works) and toast shows 'PNG downloaded', but console shows 2 errors per export. Consider `skipFonts: true` or `fontEmbedCSS: ''` option in toPng call.", "affected_selectors": ["[data-testid=btn-download]"]}
+    ],
+    "design_issues": [
+      {"screen": "Hero", "issues": ["Decorative 'without' lime label and 'signups' badge overlap and obscure the headline text 'the boring bits' — visual clipping visible in screenshot at 1920x1080."]}
+    ]
+  },
+  "test_results_passed": [
+    "Home page loads with all sections (navbar, hero, marquee, builder, gallery, how-it-works, pricing, footer)",
+    "Title input updates preview-title live",
+    "Load sample populates CSV textarea",
+    "Chart type switching (bar, line, area, pie, donut, scatter) — no errors",
+    "Palette switching (neon, pastel, mono, sunset) — no errors",
+    "Grid + legend toggles work",
+    "Save button writes to localStorage key 'charty.savedCharts.v1' with correct title",
+    "Share button click executes without console exception (clipboard permission granted)",
+    "PNG download fires and produces file 'my-test-chart.png' via expect_download",
+    "/saved page renders saved card after Save",
+    "Delete button removes the saved card and shows empty state",
+    "Navbar nav-builder, nav-gallery, nav-how, nav-pricing, nav-saved testids present",
+    "Hero CTAs hero-cta-start and hero-cta-examples present"
+  ],
+  "test_report_links": [],
+  "action_items": [
+    "Fix ?d= prefill: either (a) lift state to Home and pass initial as a key prop (`<ChartBuilder key={initial ? 'shared' : 'default'} initial={initial} />`) so it remounts when initial changes, or (b) read URL params synchronously inside ChartBuilder's useState initializer, or (c) add useEffect in ChartBuilder syncing state when `initial` prop changes.",
+    "Pass `skipFonts: true` (or precomputed `fontEmbedCSS`) to html-to-image toPng to silence Google Fonts CORS console errors during PNG export.",
+    "Adjust Hero decorative labels/positioning so they don't overlap 'the boring bits' text at 1920px width."
+  ],
+  "critical_code_review_comments": [
+    "ChartBuilder treats `initial` as a one-shot prop via useState — any later change (including share link decode) is silently dropped.",
+    "Home.jsx silently swallows JSON.parse errors with empty `catch {}` — fine, but consider toast on bad share link.",
+    "html-to-image fontEmbedCSS attempts to fetch Google Fonts cssRules which always fails under CORS; should opt out."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped per request)", "frontend": "~94%"},
+  "seed_data_creation": "Saved one TEST chart 'My Test Chart' via Save button, then deleted via Saved page during the run — localStorage left empty.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "All happy paths work. Single functional bug = ?d= share-link prefill. Re-test by loading /?d=<base64(quote(JSON))> and asserting preview-title matches the decoded title. Use clipboard permission grant before testing Share."
+}

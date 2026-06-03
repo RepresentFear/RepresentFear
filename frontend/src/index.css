@@ -2,114 +2,252 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-    margin: 0;
-    font-family:
-        -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen",
-        "Ubuntu", "Cantarell", "Fira Sans", "Droid Sans", "Helvetica Neue",
-        sans-serif;
+:root {
+    --ink: #0a0a0a;
+    --ink-soft: #2a2a2a;
+    --cream: #fdfcf7;
+    --neon: #ccff00;
+    --lilac: #b28dff;
+    --sky: #a8d0ff;
+    --peach: #ffb8a8;
+    --rose: #ff3366;
+}
+
+* {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
 
-code {
-    font-family:
-        source-code-pro, Menlo, Monaco, Consolas, "Courier New", monospace;
+html,
+body {
+    margin: 0;
+    padding: 0;
+    background: #fdfcf7;
+    color: #0a0a0a;
+    font-family: "Manrope", system-ui, sans-serif;
+    overflow-x: hidden;
+}
+
+::selection {
+    background: #ccff00;
+    color: #0a0a0a;
+}
+
+.font-display {
+    font-family: "Outfit", sans-serif;
+    letter-spacing: -0.04em;
+}
+
+.font-body {
+    font-family: "Manrope", sans-serif;
+}
+
+.font-mono {
+    font-family: "JetBrains Mono", monospace;
+}
+
+/* dreamy blob background */
+.blob-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    background: #fdfcf7;
+}
+.blob-bg::before,
+.blob-bg::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.55;
+    animation: float 18s ease-in-out infinite;
+}
+.blob-bg::before {
+    width: 720px;
+    height: 720px;
+    background: #b28dff;
+    top: -120px;
+    left: -160px;
+}
+.blob-bg::after {
+    width: 640px;
+    height: 640px;
+    background: #a8d0ff;
+    top: 200px;
+    right: -120px;
+    animation-delay: 4s;
+}
+.blob-bg .blob-3 {
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    background: #ccff00;
+    filter: blur(140px);
+    opacity: 0.4;
+    bottom: -180px;
+    left: 35%;
+    animation: float 22s ease-in-out infinite;
+    animation-delay: 8s;
+}
+.blob-bg .blob-4 {
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    border-radius: 50%;
+    background: #ffb8a8;
+    filter: blur(140px);
+    opacity: 0.35;
+    top: 60%;
+    right: 30%;
+    animation: float 26s ease-in-out infinite;
+    animation-delay: 12s;
+}
+
+@keyframes float {
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+    33% {
+        transform: translate(60px, -40px) scale(1.08);
+    }
+    66% {
+        transform: translate(-40px, 50px) scale(0.94);
+    }
+}
+
+/* brutalist shadow utility */
+.brut-shadow {
+    box-shadow: 6px 6px 0 0 #0a0a0a;
+}
+.brut-shadow-lg {
+    box-shadow: 10px 10px 0 0 #0a0a0a;
+}
+.brut-shadow-sm {
+    box-shadow: 3px 3px 0 0 #0a0a0a;
+}
+
+.brut-press {
+    transition:
+        transform 120ms ease,
+        box-shadow 120ms ease;
+}
+.brut-press:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 0 #0a0a0a;
+}
+.brut-press:active {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 0 #0a0a0a;
+}
+
+/* marquee */
+.marquee {
+    display: flex;
+    gap: 3rem;
+    animation: marquee 30s linear infinite;
+    width: max-content;
+}
+@keyframes marquee {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+/* grain noise overlay */
+.grain {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' /%3E%3C/svg%3E");
+}
+
+/* sticky nav glass */
+.glass {
+    background: rgba(253, 252, 247, 0.65);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+}
+
+input,
+textarea,
+select,
+button {
+    font-family: inherit;
+}
+
+/* hide arrow on number inputs */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+/* slow reveal */
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.rise {
+    animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* dotted divider */
+.dotted-rule {
+    background-image: radial-gradient(
+        circle,
+        #0a0a0a 1.5px,
+        transparent 1.5px
+    );
+    background-size: 14px 14px;
+    background-repeat: repeat-x;
+    background-position: 0 50%;
+    height: 14px;
 }
 
 @layer base {
     :root {
         --background: 0 0% 100%;
-        --foreground: 0 0% 3.9%;
+        --foreground: 0 0% 4%;
         --card: 0 0% 100%;
-        --card-foreground: 0 0% 3.9%;
+        --card-foreground: 0 0% 4%;
         --popover: 0 0% 100%;
-        --popover-foreground: 0 0% 3.9%;
-        --primary: 0 0% 9%;
+        --popover-foreground: 0 0% 4%;
+        --primary: 0 0% 4%;
         --primary-foreground: 0 0% 98%;
-        --secondary: 0 0% 96.1%;
-        --secondary-foreground: 0 0% 9%;
-        --muted: 0 0% 96.1%;
-        --muted-foreground: 0 0% 45.1%;
-        --accent: 0 0% 96.1%;
-        --accent-foreground: 0 0% 9%;
-        --destructive: 0 84.2% 60.2%;
+        --secondary: 0 0% 96%;
+        --secondary-foreground: 0 0% 4%;
+        --muted: 0 0% 96%;
+        --muted-foreground: 0 0% 45%;
+        --accent: 73 100% 50%;
+        --accent-foreground: 0 0% 4%;
+        --destructive: 0 84% 60%;
         --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 89.8%;
-        --input: 0 0% 89.8%;
-        --ring: 0 0% 3.9%;
-        --chart-1: 12 76% 61%;
-        --chart-2: 173 58% 39%;
-        --chart-3: 197 37% 24%;
-        --chart-4: 43 74% 66%;
-        --chart-5: 27 87% 67%;
-        --radius: 0.5rem;
-    }
-    .dark {
-        --background: 0 0% 3.9%;
-        --foreground: 0 0% 98%;
-        --card: 0 0% 3.9%;
-        --card-foreground: 0 0% 98%;
-        --popover: 0 0% 3.9%;
-        --popover-foreground: 0 0% 98%;
-        --primary: 0 0% 98%;
-        --primary-foreground: 0 0% 9%;
-        --secondary: 0 0% 14.9%;
-        --secondary-foreground: 0 0% 98%;
-        --muted: 0 0% 14.9%;
-        --muted-foreground: 0 0% 63.9%;
-        --accent: 0 0% 14.9%;
-        --accent-foreground: 0 0% 98%;
-        --destructive: 0 62.8% 30.6%;
-        --destructive-foreground: 0 0% 98%;
-        --border: 0 0% 14.9%;
-        --input: 0 0% 14.9%;
-        --ring: 0 0% 83.1%;
-        --chart-1: 220 70% 50%;
-        --chart-2: 160 60% 45%;
-        --chart-3: 30 80% 55%;
-        --chart-4: 280 65% 60%;
-        --chart-5: 340 75% 55%;
+        --border: 0 0% 4%;
+        --input: 0 0% 90%;
+        --ring: 0 0% 4%;
+        --radius: 0.75rem;
     }
 }
 
 @layer base {
-    * {
-        @apply border-border;
-    }
     body {
-        @apply bg-background text-foreground;
-    }
-}
-
-@layer base {
-    [data-debug-wrapper="true"] {
-        display: contents !important;
-    }
-
-    [data-debug-wrapper="true"] > * {
-        margin-left: inherit;
-        margin-right: inherit;
-        margin-top: inherit;
-        margin-bottom: inherit;
-        padding-left: inherit;
-        padding-right: inherit;
-        padding-top: inherit;
-        padding-bottom: inherit;
-        column-gap: inherit;
-        row-gap: inherit;
-        gap: inherit;
-        border-left-width: inherit;
-        border-right-width: inherit;
-        border-top-width: inherit;
-        border-bottom-width: inherit;
-        border-left-style: inherit;
-        border-right-style: inherit;
-        border-top-style: inherit;
-        border-bottom-style: inherit;
-        border-left-color: inherit;
-        border-right-color: inherit;
-        border-top-color: inherit;
-        border-bottom-color: inherit;
+        @apply text-foreground;
     }
 }
