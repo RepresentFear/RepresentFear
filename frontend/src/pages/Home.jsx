@@ -27,7 +27,7 @@ export default function Home() {
             <Navbar />
             <Hero />
             <Marquee />
-            <ChartBuilder initial={initial} />
+            <ChartBuilder key={initial ? "shared" : "default"} initial={initial} />
             <Gallery />
             <HowItWorks />
             <Pricing />

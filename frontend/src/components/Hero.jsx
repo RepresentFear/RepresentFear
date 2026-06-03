@@ -101,7 +101,7 @@ export const Hero = () => {
                 initial={{ opacity: 0, rotate: 4, y: 30 }}
                 animate={{ opacity: 1, rotate: 6, y: 0 }}
                 transition={{ duration: 1, delay: 0.7 }}
-                className="hidden lg:block absolute right-12 top-44 bg-white border-2 border-[#0a0a0a] rounded-3xl p-5 brut-shadow-lg w-72"
+                className="hidden xl:block absolute right-8 top-36 bg-white border-2 border-[#0a0a0a] rounded-3xl p-5 brut-shadow-lg w-64"
                 data-testid="hero-floating-card"
             >
                 <div className="flex items-center justify-between mb-3">
@@ -138,7 +138,7 @@ export const Hero = () => {
                 initial={{ opacity: 0, rotate: -6, y: 30 }}
                 animate={{ opacity: 1, rotate: -4, y: 0 }}
                 transition={{ duration: 1, delay: 0.9 }}
-                className="hidden lg:flex absolute right-72 top-[420px] bg-[#ccff00] border-2 border-[#0a0a0a] rounded-3xl p-5 brut-shadow-lg w-56 flex-col gap-2"
+                className="hidden xl:flex absolute right-16 top-[440px] bg-[#ccff00] border-2 border-[#0a0a0a] rounded-3xl p-5 brut-shadow-lg w-52 flex-col gap-2"
                 data-testid="hero-floating-bars"
             >
                 <span className="font-mono text-[10px] uppercase tracking-widest">

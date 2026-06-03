@@ -73,6 +73,7 @@ export const ChartBuilder = ({ initial }) => {
                 cacheBust: true,
                 backgroundColor: "#fdfcf7",
                 pixelRatio: 2,
+                skipFonts: true,
             });
             const a = document.createElement("a");
             a.href = dataUrl;
