@@ -1,0 +1,111 @@
+{
+  "theme": "light",
+  "archetype": "3 (Pastel & Soft) mixed with Brutalist Contrast",
+  "colors": {
+    "background_gradient": "bg-gradient-to-br from-[#E0E7FF] via-[#F3E8FF] to-[#FFFFFF]",
+    "background_blur": "backdrop-blur-3xl",
+    "primary_text": "#0A0A0A",
+    "secondary_text": "#4A4A4A",
+    "accent_neon": "#CCFF00",
+    "accent_purple": "#B28DFF",
+    "surface": "#FFFFFF",
+    "surface_glass": "bg-white/60 backdrop-blur-2xl",
+    "border_hard": "#0A0A0A",
+    "chart_palette": [
+      "#0A0A0A",
+      "#CCFF00",
+      "#FF3366",
+      "#7000FF",
+      "#00E5FF",
+      "#FF9900"
+    ]
+  },
+  "typography": {
+    "fonts": [
+      "Outfit",
+      "Manrope",
+      "JetBrains Mono"
+    ],
+    "headings": {
+      "family": "'Outfit', sans-serif",
+      "weights": ["700", "900"],
+      "style_classes": "font-sans font-black tracking-tighter text-[#0A0A0A]"
+    },
+    "body": {
+      "family": "'Manrope', sans-serif",
+      "weights": ["400", "500", "700"],
+      "style_classes": "font-sans font-medium text-[#4A4A4A]"
+    },
+    "mono": {
+      "family": "'JetBrains Mono', monospace",
+      "weights": ["400", "700"],
+      "style_classes": "font-mono text-sm tracking-tight"
+    }
+  },
+  "layout_and_spacing": {
+    "spacing_scale": "Generous spacing. Use p-8, p-12, p-16 for sections. Gaps in bento grids should be gap-8.",
+    "border_radius": "Mixed: Pill-shaped (rounded-full) for CTAs and tags. Hard corners (rounded-none or rounded-xl) for chart builder panels and cards.",
+    "shadows": "Hard solid shadows for brutalist contrast: shadow-[6px_6px_0px_#0A0A0A] or shadow-[4px_4px_0px_#0A0A0A]",
+    "alignment": "Optical alignment. Left-align dense content and forms. Center-align hero text if it improves visual tension."
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-[#0A0A0A] text-white rounded-full px-8 py-4 font-bold uppercase tracking-widest hover:bg-[#CCFF00] hover:text-[#0A0A0A] transition-colors border-2 border-[#0A0A0A] shadow-[4px_4px_0px_#0A0A0A] hover:shadow-[2px_2px_0px_#0A0A0A] hover:translate-y-[2px]",
+      "secondary": "bg-white text-[#0A0A0A] rounded-full px-8 py-4 font-bold uppercase tracking-widest hover:bg-[#E0E7FF] transition-colors border-2 border-[#0A0A0A] shadow-[4px_4px_0px_#0A0A0A]"
+    },
+    "cards": {
+      "glass": "bg-white/60 backdrop-blur-xl border-2 border-[#0A0A0A] p-8 rounded-2xl shadow-[8px_8px_0px_#0A0A0A]",
+      "solid": "bg-white border-2 border-[#0A0A0A] p-8 rounded-2xl shadow-[8px_8px_0px_#0A0A0A]"
+    },
+    "inputs": {
+      "style": "bg-white border-2 border-[#0A0A0A] p-4 rounded-lg focus:ring-0 focus:border-[#7000FF] focus:shadow-[4px_4px_0px_#7000FF] outline-none font-mono transition-all"
+    },
+    "chart_builder_panel": {
+      "style": "bg-white/80 backdrop-blur-2xl border-2 border-[#0A0A0A] shadow-[12px_12px_0px_#0A0A0A] p-6 rounded-3xl"
+    },
+    "badges": {
+      "style": "bg-[#CCFF00] text-[#0A0A0A] border-2 border-[#0A0A0A] px-3 py-1 rounded-full font-bold text-xs uppercase"
+    }
+  },
+  "motion": {
+    "hover": "Instant hard color swaps for Brutalist elements. Use translate-y for button presses to simulate physical buttons going down.",
+    "page_load": "Fade in and slide up for hero elements using framer-motion."
+  },
+  "pages": {
+    "home": {
+      "hero": "Huge 'Outfit' heading (e.g. text-6xl md:text-7xl lg:text-8xl+). Soft blurred pastel background gradient. Pill-shaped CTAs prominently displayed.",
+      "chart_builder": "Core interactive tool. Two columns: Left panel for controls (CSV input, type select, color pickers), Right panel for live Recharts preview. Include Save to LocalStorage and Download as PNG buttons.",
+      "gallery": "Bento grid of preset charts. Cards with hard black borders, white backgrounds, and colorful chart lines/bars inside to contrast the soft page background.",
+      "how_it_works": "3 numbered steps. Large numbers in neon chartreuse (#CCFF00) with hard black borders.",
+      "pricing": "3-tier pricing cards. Pro tier highlighted with neon chartreuse background, others white. All with hard black borders and shadows."
+    }
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1550859492-d5da9d8e45f3?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NjV8MHwxfHNlYXJjaHwxfHxhYnN0cmFjdCUyMGJsdXJyeSUyMHBhc3RlbCUyMG5lb24lMjBncmFkaWVudHxlbnwwfHx8fDE3ODA1MTE1MTd8MA&ixlib=rb-4.1.0&q=85",
+        "description": "Abstract blurry pastel background",
+        "category": "background",
+        "usage": "Use as a fixed, absolute-positioned background layer with low opacity (20-30%) behind the CSS gradient to add texture."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1666875753105-c63a6f3bdc86?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzF8MHwxfHNlYXJjaHwxfHxjcmVhdGl2ZSUyMGNvbG9yZnVsJTIwY2hhcnRzJTIwZGlhZ3JhbXN8ZW58MHx8fHwxNzgwNTExNTE3fDA&ixlib=rb-4.1.0&q=85",
+        "description": "Creative 3D chart visualization",
+        "category": "gallery",
+        "usage": "Use as an accent image in the How it Works or Gallery section to add visual interest."
+      }
+    ]
+  },
+  "instructions_to_main_agent": [
+    "TECH STACK: React, Tailwind CSS, Recharts, Framer Motion, Lucide React.",
+    "FONT SETUP: Import 'Outfit', 'Manrope', and 'JetBrains Mono' from Google Fonts in the index.html or global CSS.",
+    "VISUAL BLEND: The core aesthetic is 'Wand.gg UI floating on OpenAI Codex background'. Use the pastel purple/blue blurred backgrounds (`colors.background_gradient`) for the main page wrapper. For all foreground UI elements (Nav, Cards, Buttons, Inputs), use stark Neo-Brutalist styles: white/glass backgrounds, 2px solid #0A0A0A borders, and solid #0A0A0A offset shadows.",
+    "CHART BUILDER: Use Recharts. Build a robust stateful component. Left side: Textarea for CSV/JSON pasting, Select dropdown for chart type (Bar, Line, Area, Pie), and color theme picker. Right side: Live ResponsiveContainer with the chart.",
+    "DATA PERSISTENCE: Implement standard browser localStorage to save the created charts so they persist across reloads. Provide a 'Saved Charts' view.",
+    "EXPORT: Implement a 'Download PNG' button for the chart preview (e.g., using html2canvas or a similar approach).",
+    "TESTING: Ensure all interactive and key informational elements have `data-testid` attributes (e.g., data-testid='chart-type-select').",
+    "COMPONENTS: Do not use generic, soft Shadcn styles. Override Shadcn component styles to match the Neo-Brutalist parameters (hard borders, solid shadows, sharp corners for cards, pill shapes for buttons).",
+    "HEADER: Create a sticky navbar with glassmorphism (bg-white/60 backdrop-blur-xl) and a hard border-b-2 border-[#0A0A0A].",
+    "RESPONSIVENESS: Ensure the Chart Builder stacks cleanly on mobile (Controls on top, Preview below)."
+  ]
+}
