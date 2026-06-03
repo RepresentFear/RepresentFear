@@ -1,3 +1,5 @@
+import { motion } from "framer-motion";
+
 const TIERS = [
     {
         id: "free",
@@ -85,10 +87,19 @@ export const Pricing = () => {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {TIERS.map((t) => (
-                    <div
+                {TIERS.map((t, i) => (
+                    <motion.div
                         key={t.id}
                         data-testid={`tier-${t.id}`}
+                        initial={{ opacity: 0, y: 40 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: "-60px" }}
+                        transition={{
+                            duration: 0.7,
+                            delay: i * 0.1,
+                            ease: [0.16, 1, 0.3, 1],
+                        }}
+                        whileHover={{ y: -6, rotate: i % 2 === 0 ? -0.5 : 0.5 }}
                         className={`${t.bg} border-2 border-[#0a0a0a] rounded-3xl p-7 brut-shadow flex flex-col gap-5 ${
                             t.featured
                                 ? "md:-translate-y-4 md:scale-[1.02]"
@@ -150,7 +161,7 @@ export const Pricing = () => {
                                 <path d="M5 12 h14 M13 6 l6 6 -6 6" />
                             </svg>
                         </a>
-                    </div>
+                    </motion.div>
                 ))}
             </div>
         </section>

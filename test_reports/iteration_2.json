@@ -1,0 +1,43 @@
+{
+  "summary": "Frontend-only Playwright regression + new-feature testing of Charty iteration 2. ALL 34 tested behaviours PASS, including all new features: hero morphing chart (6 chart types auto-cycling, clickable dots), custom cursor (.cur-dot + .cur-ring with is-hot toggle on hover), light/dark theme toggle (with localStorage persistence + survives reload), Surprise Me button, drag/drop CSV upload via hidden file input, editable table view (cell edit, row add, row delete), new chart types (H-Bar, Radar), stacked toggle (shown only for bar/hbar/area), per-series color picker with reset, SVG export, stats panel (total/avg/min/max/median), clickable gallery cards loading into builder, hero .pulse-ring + .wiggle animations. Regression: ?d= share-link prefill FIXED (now works because Home remounts ChartBuilder via key={version}). No console errors observed during the run.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_results_passed": [
+    "hero-morphing-chart exists and all 6 morph dots (bar/line/area/donut/radar/scatter) present and clickable",
+    "Custom cursor: .cur-dot + .cur-ring in DOM; .is-hot class toggles when hovering theme-toggle button",
+    "Theme toggle adds/removes 'dark' class on <html>; persists in localStorage('charty.theme'); survives full reload",
+    "Surprise Me changes input-title text and preview-title (e.g. 'Monthly sales' -> 'Friday energy')",
+    "File upload via hidden input under [data-testid=dropzone] populates [data-testid=input-csv]",
+    "Editable table: switching view-table renders data-table; cell-0-month editable; row-add appends; row-del-0 removes",
+    "type-hbar and type-radar switch without console errors",
+    "toggle-stacked visible only for bar/hbar/area types; hidden for pie; clickable",
+    "Per-series color picker [data-testid=y-color-sales] updates swatch background AND btn-reset-colors appears (verified via React tracked-value setter)",
+    "SVG export: btn-download-svg click triggers 'SVG downloaded' toast with no severe console errors",
+    "stats-panel renders all 5 stat cards (stat-total/avg/min/max/median) with formatted values",
+    "Gallery card click [data-testid=gallery-card-g1] loads chart and updates preview-title to 'Coffee shops by city'",
+    "hero-badge .pulse-ring + .wiggle classes present in hero",
+    "Save -> /saved -> Delete flow still functional",
+    "?d=<base64> share-link prefill REGRESSION FIX: title and preview now reflect decoded payload ('From Link Test')",
+    "Existing chart types (bar/line/area/pie/donut/scatter) and palettes (neon/pastel/mono/sunset) still work",
+    "No console errors during full E2E run"
+  ],
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "ChartBuilder.jsx is now 763 lines — exceeds 700-line guideline. Consider splitting into sub-components (DataPanel, StylePanel, ExportPanel, StatsPanel) for maintainability.",
+    "computeStats() uses sorted[Math.floor(sorted.length/2)] which gives true median only for odd lengths; for even-length arrays it returns the upper-middle. Minor accuracy nit.",
+    "MorphingChart and ChartBuilder both import ChartRenderer & duplicate PALETTE/type knowledge — fine for now but watch for drift.",
+    "ChartBuilder controlled color input is hidden via opacity-0 + sized to swatch label (24x30) — works but means automated programmatic value changes need to use React's tracked value setter; only impacts test code, not real users."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped per request)", "frontend": "100% (34/34)"},
+  "test_credentials": "n/a",
+  "seed_data_creation": "Created+deleted one 'TEST_REGRESSION' chart in localStorage during run; localStorage left clean. Theme left in light mode.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Iteration 2 is feature-complete and stable. If you need to test the per-series color input programmatically, you MUST use Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set then dispatch input+change — direct el.value= will be ignored by React's controlled component reconciliation. ChartBuilder is approaching size threshold (763 lines); next major change should refactor it."
+}

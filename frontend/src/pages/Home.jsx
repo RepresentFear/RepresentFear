@@ -10,6 +10,7 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
     const [initial, setInitial] = useState(null);
+    const [version, setVersion] = useState(0);
 
     useEffect(() => {
         const params = new URLSearchParams(window.location.search);
@@ -18,17 +19,23 @@ export default function Home() {
             try {
                 const decoded = JSON.parse(decodeURIComponent(atob(d)));
                 setInitial(decoded);
+                setVersion((v) => v + 1);
             } catch {}
         }
     }, []);
+
+    const loadIntoBuilder = (chart) => {
+        setInitial(chart);
+        setVersion((v) => v + 1);
+    };
 
     return (
         <main data-testid="home-page">
             <Navbar />
             <Hero />
             <Marquee />
-            <ChartBuilder key={initial ? "shared" : "default"} initial={initial} />
-            <Gallery />
+            <ChartBuilder key={version} initial={initial} />
+            <Gallery onLoad={loadIntoBuilder} />
             <HowItWorks />
             <Pricing />
             <Footer />

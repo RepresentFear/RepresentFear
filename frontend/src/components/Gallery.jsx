@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { toast } from "sonner";
 import { ChartRenderer } from "@/components/ChartRenderer";
 
 const GALLERY = [
@@ -86,20 +89,20 @@ const GALLERY = [
     },
     {
         id: "g5",
-        title: "Pizza topping votes",
-        sub: "pie · sunset",
-        type: "pie",
+        title: "Skills check-in",
+        sub: "radar · sunset",
+        type: "radar",
         palette: "sunset",
-        xKey: "topping",
-        yKeys: ["votes"],
+        xKey: "skill",
+        yKeys: ["score"],
         grid: false,
-        legend: true,
+        legend: false,
         rows: [
-            { topping: "Pepperoni", votes: 42 },
-            { topping: "Mushroom", votes: 18 },
-            { topping: "Pineapple", votes: 27 },
-            { topping: "Olives", votes: 9 },
-            { topping: "Plain", votes: 14 },
+            { skill: "Code", score: 78 },
+            { skill: "Design", score: 62 },
+            { skill: "Write", score: 84 },
+            { skill: "Speak", score: 55 },
+            { skill: "Ship", score: 71 },
         ],
         bg: "bg-[#fdfcf7]",
     },
@@ -127,7 +130,39 @@ const GALLERY = [
     },
 ];
 
-export const Gallery = () => {
+function rowsToCsv(rows) {
+    if (!rows.length) return "";
+    const headers = Object.keys(rows[0]);
+    const lines = [headers.join(",")];
+    for (const r of rows) lines.push(headers.map((h) => r[h]).join(","));
+    return lines.join("\n");
+}
+
+export const Gallery = ({ onLoad }) => {
+    const [hovered, setHovered] = useState(null);
+
+    const loadChart = (g) => {
+        const payload = {
+            title: g.title,
+            csv: rowsToCsv(g.rows),
+            type: g.type,
+            palette: g.palette,
+            xKey: g.xKey,
+            yKeys: g.yKeys,
+            grid: g.grid,
+            legend: g.legend,
+            stacked: false,
+            customColors: {},
+        };
+        onLoad?.(payload);
+        toast.success(`Loaded "${g.title}" into the builder`);
+        setTimeout(() => {
+            document
+                .getElementById("builder")
+                ?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }, 80);
+    };
+
     return (
         <section
             id="gallery"
@@ -147,18 +182,31 @@ export const Gallery = () => {
                     </h2>
                 </div>
                 <p className="font-body text-base text-[#2a2a2a] max-w-sm">
-                    Six little charts to nudge your imagination. Scroll, screenshot, remix.
+                    Six little charts to nudge your imagination. Tap any one
+                    to drop it straight into the builder.
                 </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {GALLERY.map((g) => (
-                    <article
+                {GALLERY.map((g, i) => (
+                    <motion.button
                         key={g.id}
                         data-testid={`gallery-card-${g.id}`}
-                        className={`${g.bg} border-2 border-[#0a0a0a] rounded-3xl brut-shadow overflow-hidden flex flex-col group transition-transform hover:-translate-y-1 hover:translate-x-[-2px]`}
+                        onClick={() => loadChart(g)}
+                        onMouseEnter={() => setHovered(g.id)}
+                        onMouseLeave={() => setHovered(null)}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true, margin: "-50px" }}
+                        transition={{
+                            duration: 0.6,
+                            delay: i * 0.05,
+                            ease: [0.16, 1, 0.3, 1],
+                        }}
+                        whileHover={{ y: -6, rotate: i % 2 === 0 ? -1 : 1 }}
+                        className={`${g.bg} text-left border-2 border-[#0a0a0a] rounded-3xl brut-shadow overflow-hidden flex flex-col group cursor-pointer`}
                     >
-                        <div className="bg-[#fdfcf7] border-b-2 border-[#0a0a0a] h-56 p-4">
+                        <div className="bg-[#fdfcf7] border-b-2 border-[#0a0a0a] h-56 p-4 text-[#0a0a0a] relative overflow-hidden">
                             <ChartRenderer
                                 config={{
                                     type: g.type,
@@ -170,6 +218,7 @@ export const Gallery = () => {
                                 }}
                                 rows={g.rows}
                                 headers={Object.keys(g.rows[0])}
+                                animate={hovered === g.id}
                             />
                         </div>
                         <div className="p-5 flex items-center justify-between">
@@ -181,9 +230,9 @@ export const Gallery = () => {
                                     {g.sub}
                                 </p>
                             </div>
-                            <span className="w-9 h-9 rounded-full border-2 border-[#0a0a0a] bg-[#fdfcf7] flex items-center justify-center brut-shadow-sm group-hover:bg-[#0a0a0a] group-hover:text-[#fdfcf7] transition-colors">
+                            <span className="w-10 h-10 rounded-full border-2 border-[#0a0a0a] bg-[#fdfcf7] flex items-center justify-center brut-shadow-sm group-hover:bg-[#0a0a0a] group-hover:text-[#fdfcf7] transition-colors">
                                 <svg
-                                    className="w-4 h-4"
+                                    className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                                     viewBox="0 0 24 24"
                                     fill="none"
                                     stroke="currentColor"
@@ -193,7 +242,7 @@ export const Gallery = () => {
                                 </svg>
                             </span>
                         </div>
-                    </article>
+                    </motion.button>
                 ))}
             </div>
         </section>

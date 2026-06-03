@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { useTheme } from "@/lib/theme";
 
 const links = [
     { id: "builder", label: "Builder", href: "#builder" },
@@ -12,6 +13,7 @@ export const Navbar = () => {
     const [scrolled, setScrolled] = useState(false);
     const location = useLocation();
     const onHome = location.pathname === "/";
+    const { theme, toggle } = useTheme();
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 12);
@@ -22,7 +24,7 @@ export const Navbar = () => {
     return (
         <nav
             data-testid="navbar"
-            className={`fixed top-0 left-0 right-0 z-50 transition-all ${
+            className={`fixed top-0 left-0 right-0 z-40 transition-all ${
                 scrolled
                     ? "glass border-b-2 border-[#0a0a0a]"
                     : "bg-transparent"
@@ -32,7 +34,7 @@ export const Navbar = () => {
                 <Link
                     to="/"
                     data-testid="logo-link"
-                    className="flex items-center gap-2 group"
+                    className="flex items-center gap-2 group magnet"
                 >
                     <div className="w-9 h-9 bg-[#ccff00] border-2 border-[#0a0a0a] rounded-md flex items-center justify-center brut-shadow-sm group-hover:rotate-[-6deg] transition-transform">
                         <svg
@@ -58,7 +60,7 @@ export const Navbar = () => {
                                 key={l.id}
                                 href={l.href}
                                 data-testid={`nav-${l.id}`}
-                                className="font-body font-bold text-sm px-4 py-2 rounded-full hover:bg-[#0a0a0a] hover:text-[#fdfcf7] transition-colors"
+                                className="magnet font-body font-bold text-sm px-4 py-2 rounded-full hover:bg-[#0a0a0a] hover:text-[#fdfcf7] transition-colors"
                             >
                                 {l.label}
                             </a>
@@ -67,10 +69,39 @@ export const Navbar = () => {
                 )}
 
                 <div className="flex items-center gap-2">
+                    <button
+                        data-testid="theme-toggle"
+                        onClick={toggle}
+                        aria-label="Toggle theme"
+                        className="magnet w-10 h-10 rounded-full border-2 border-[#0a0a0a] bg-white brut-shadow-sm brut-press flex items-center justify-center"
+                    >
+                        {theme === "light" ? (
+                            <svg
+                                className="w-4 h-4"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2.5"
+                            >
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                            </svg>
+                        ) : (
+                            <svg
+                                className="w-4 h-4"
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                strokeWidth="2.5"
+                            >
+                                <circle cx="12" cy="12" r="4" />
+                                <path d="M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M4.93 19.07l1.41-1.41 M17.66 6.34l1.41-1.41" />
+                            </svg>
+                        )}
+                    </button>
                     <Link
                         to="/saved"
                         data-testid="nav-saved"
-                        className="hidden sm:inline-flex items-center gap-1.5 font-body font-bold text-sm px-4 py-2 rounded-full border-2 border-[#0a0a0a] bg-white brut-shadow-sm brut-press"
+                        className="magnet hidden sm:inline-flex items-center gap-1.5 font-body font-bold text-sm px-4 py-2 rounded-full border-2 border-[#0a0a0a] bg-white brut-shadow-sm brut-press"
                     >
                         <svg
                             className="w-4 h-4"
@@ -87,7 +118,7 @@ export const Navbar = () => {
                         <a
                             href="#builder"
                             data-testid="nav-cta"
-                            className="inline-flex items-center gap-2 bg-[#0a0a0a] text-[#fdfcf7] font-body font-bold text-sm px-5 py-2.5 rounded-full border-2 border-[#0a0a0a] brut-shadow-sm brut-press"
+                            className="magnet inline-flex items-center gap-2 bg-[#0a0a0a] text-[#fdfcf7] font-body font-bold text-sm px-5 py-2.5 rounded-full border-2 border-[#0a0a0a] brut-shadow-sm brut-press"
                         >
                             Make a chart
                             <svg
@@ -104,7 +135,7 @@ export const Navbar = () => {
                         <Link
                             to="/"
                             data-testid="nav-home"
-                            className="inline-flex items-center gap-2 bg-[#0a0a0a] text-[#fdfcf7] font-body font-bold text-sm px-5 py-2.5 rounded-full border-2 border-[#0a0a0a] brut-shadow-sm brut-press"
+                            className="magnet inline-flex items-center gap-2 bg-[#0a0a0a] text-[#fdfcf7] font-body font-bold text-sm px-5 py-2.5 rounded-full border-2 border-[#0a0a0a] brut-shadow-sm brut-press"
                         >
                             Home
                         </Link>
